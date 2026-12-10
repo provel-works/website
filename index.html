@@ -2430,8 +2430,8 @@ fieldset.bk-f.err .bk-ch span{border-color:#D9583A}
 .bk-ok a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
 .bk-cal{padding:18px 28px 0}
 .cal-box{position:relative;min-height:470px;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
-.cal-embed{width:100%;min-height:470px;opacity:0;transition:opacity .4s}
-.cal-embed.on{opacity:1}
+.pv-cal{width:100%;min-height:470px;opacity:0;transition:opacity .4s}
+.pv-cal.on{opacity:1}
 .cal-load,.cal-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;background:#FDFCFA}
 .cal-load{font-size:14px;color:var(--mute)}
 .cal-load i{width:28px;height:28px;border-radius:50%;border:2.5px solid #EADFD3;border-top-color:var(--o1);animation:calSpin .9s linear infinite}
@@ -2447,12 +2447,12 @@ fieldset.bk-f.err .bk-ch span{border-color:#D9583A}
   .bk-tabs{display:grid;grid-template-columns:1fr 1fr;width:auto;max-width:none;margin:16px 20px 0}
   .bk-tabs button{justify-content:center;padding:0 8px;font-size:13.5px;gap:6px}
   .bk-cal{padding:14px 12px 0}
-  .cal-box,.cal-embed{min-height:540px}
+  .cal-box,.pv-cal{min-height:540px}
   .bk-calf{padding:12px 20px 22px}
   .bk-calf .bk-alt{margin-left:0}
 }
 @media(max-width:340px){.bk-g2.bk-cp{grid-template-columns:1fr}.bk-tabs button svg{display:none}}
-@media(prefers-reduced-motion:reduce){#book{transition:none}.cal-load i{animation:none}.cal-embed{transition:none}}
+@media(prefers-reduced-motion:reduce){#book{transition:none}.cal-load i{animation:none}.pv-cal{transition:none}}
 
 /* ---------- process: interview playback next to the score ---------- */
 .rp-play{flex:none;display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px 0 5px;border:1px solid var(--p-line2);border-radius:999px;background:var(--p-fill);color:var(--p-ink);font:inherit;font-size:12.5px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;cursor:pointer;transition:border-color .25s,background-color .25s,box-shadow .25s}
@@ -3251,7 +3251,7 @@ footer#contact .legal{justify-content:space-between}
   </form>
   <div class="bk-cal" id="bkCal" role="tabpanel" aria-labelledby="bkTabCall">
     <div class="cal-box">
-      <div class="cal-embed" id="calEmbed"></div>
+      <div class="pv-cal" id="calEmbed"></div>
       <div class="cal-load" id="calLoad" aria-live="polite"><i aria-hidden="true"></i><span>Loading available times…</span></div>
       <div class="cal-fail" id="calFail" hidden><p>The calendar didn’t load here. You can book on Cal.com directly, it takes a minute.</p><a class="btn org" id="calOpen" href="https://cal.com" target="_blank" rel="noopener">Open the booking page</a></div>
     </div>
@@ -3307,8 +3307,8 @@ const lerp=(a,b,t)=>a+(b-a)*t;
    formEndpoint: where the shortlist / call form POSTs JSON (Formspree, HubSpot, your own API). Leave '' to skip.
    email: Provel's contact address. Used by every "Write an email" link, the privacy policy, and by the form when there is no endpoint.
    calLink: the Cal.com event every "Talk to our team" button opens, written as username/event (the part after cal.com/).
-            SET BEFORE LAUNCH: replace provel/20min with your own Cal.com link. Leave '' to fall back to email. */
-const PROVEL={linkedin:'https://www.linkedin.com/company/provel/',formEndpoint:'',email:'info@provel.works',calLink:'provel/20min'};
+            Leave '' to fall back to email. */
+const PROVEL={linkedin:'https://www.linkedin.com/company/provel/',formEndpoint:'',email:'info@provel.works',calLink:'provel.works/30min'};
 
 /* ---- loader ---- */
 const loader=$('#loader');
