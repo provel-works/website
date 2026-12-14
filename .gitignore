@@ -1,1 +1,16 @@
 .DS_Store
+
+# Loose images in the project root (screenshots, source logos).
+# Images the site uses live in assets/ and are not affected.
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+/*.heic
+/*.mov
+/*.mp4
+
+# HTML drafts (e.g. Provel_Website_v14.html). Only index.html is the site.
+/*.html
+!/index.html
